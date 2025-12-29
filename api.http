@@ -1,0 +1,53 @@
+@baseUrl = http://127.0.0.1:8000
+@json = application/json
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY2OTQ1NTMyLCJpYXQiOjE3NjY5NDQzMzIsImp0aSI6ImY3ZjM1YWM5OTAzYTQ3OGQ4YWYxMjliOWYzNjJmYWM5IiwidXNlcl9pZCI6IjdhMTM3OTNlLTBlMTktNDhjMS04MjNkLTRjM2VhYjExMmQxZCJ9.KOqv8LZlcfId_vu9Q-mDQBlbfdQlD3ZvvxhYZnjJsSc
+
+@refresh_token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2NzAzMDczMiwiaWF0IjoxNzY2OTQ0MzMyLCJqdGkiOiJmN2UxZTFmZDdiYzk0YjI0YjhkMjQ5YjdiZWVmNDk4NSIsInVzZXJfaWQiOiI3YTEzNzkzZS0wZTE5LTQ4YzEtODIzZC00YzNlYWIxMTJkMWQifQ.YwQajyUQtCrpZwHLenYUbMv8nuVrH37on7hs2HnulQs
+
+
+### Register User
+POST {{baseUrl}}/api/auth/register/ 
+Content-Type: {{json}}
+
+{
+    "email": "test.user1@example.com",
+    "username": "tuser1",
+    "name": "Test User One",
+    "password": "iamvengeance",
+    "password2": "iamvengeance"
+}
+
+
+### Login User
+POST {{baseUrl}}/api/auth/login/
+Content-Type: {{json}}
+
+{
+    "email":  "test.user1@example.com",
+    "password": "iamvengeance"
+}
+
+
+### Profile info (protected and need access token)
+GET {{baseUrl}}/api/users/profile/
+Content-Type: {{json}}
+Authorization: Bearer {{token}}
+
+
+### Refresh Token
+POST {{baseUrl}}/api/auth/token/refresh/
+Content-Type: {{json}}
+
+{
+  "refresh": "{{refresh_token}}"
+}
+
+### Logout User
+POST {{baseUrl}}/api/auth/logout/ 
+Content-Type: {{json}}
+Authorization: Bearer {{token}}
+
+{
+    "refresh_token": "{{refresh_token}}"
+}
+
