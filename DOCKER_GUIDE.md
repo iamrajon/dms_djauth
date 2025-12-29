@@ -10,16 +10,18 @@ docker-compose build
 ### 3. Start All Services
 ```bash
 docker-compose up -d
+```
 
 ### 4. Check Running Containers
 ```bash
 docker-compose ps
+```
 
 ### 5. View Logs
 ```bash
 docker-compose logs -f
 docker-compose logs -f web 
-
+```
 # Build without cache (clean build)
 docker-compose build --no-cache
 
@@ -44,6 +46,7 @@ docker-compose restart
 
 # Restart specific service
 docker-compose restart web
+```
 
 
 ### Executing Commands
@@ -52,6 +55,7 @@ docker-compose restart web
 # Run Django management commands
 docker-compose exec web python manage.py <command>
 docker-compose exec db psql -U rajon -d dev_database
+```
 
 
 ## 📊 Volume Management
@@ -65,5 +69,6 @@ docker volume inspect linkly_redis_data
 
 # Remove unused volumes
 docker volume prune
+```
 
 
